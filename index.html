@@ -1,235 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="./css/main.css">
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<body>
+    <title>King's Keep</title>
 
-  <main id="app">
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
 
-    <section id="game-board">
+  <body>
+    <main id="app">
+      <section id="game-board">
+        <!-- PLAYER TOWER -->
 
-      <!-- PLAYER TOWER — LEFT SIDE -->
-      <aside
-        id="player-tower-zone"
-        class="tower-zone"
-      >
-        <h2>Player Tower</h2>
+        <aside id="player-tower-zone" class="tower-zone">
+          <h2>Player Tower</h2>
 
-        <div
-          id="player-tower"
-          class="tower"
-        >
-          <div class="tower-slot king-slot">
-            King
-          </div>
+          <div id="player-tower" class="tower"></div>
+        </aside>
 
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-        </div>
-      </aside>
+        <!-- ENEMY TOWER -->
 
+        <aside id="enemy-tower-zone" class="tower-zone">
+          <h2>Enemy Tower</h2>
 
-      <!-- CENTER BATTLEFIELD -->
-      <section id="battlefield">
+          <div id="enemy-tower" class="tower"></div>
+        </aside>
 
-        <!-- ENEMY HAND -->
-        <section
-          id="enemy-hand-zone"
-          class="hand-zone"
-        >
-          <h2>Enemy Hand</h2>
+        <!-- SIEGE BATTLEFIELD -->
 
-          <div
-            id="enemy-hand"
-            class="hand"
-          >
-            <div class="card card-back"></div>
-            <div class="card card-back"></div>
-            <div class="card card-back"></div>
-            <div class="card card-back"></div>
-            <div class="card card-back"></div>
-          </div>
-        </section>
-
-
-        <!-- ENEMY ACTIVE DEFENSE -->
-        <section
-          id="enemy-defense-zone"
-          class="active-defense-zone"
-        >
-          <div class="defense-card-slot">
-            Fortification
-          </div>
-
-          <div class="defense-card-slot">
-            Active Wall
-          </div>
-
-          <span class="wall-hp">
-            Wall HP
-          </span>
-        </section>
-
-
-        <!-- SIEGE -->
         <section id="siege-zone">
+          <div class="siege-lane" data-lane="left">
+            <div class="siege-slot enemy-siege-slot">Enemy</div>
 
-          <div
-            class="siege-lane"
-            data-lane="left"
-          >
             <h3>Left</h3>
 
-            <div class="siege-slot enemy-siege-slot">
-              Enemy
-            </div>
-
-            <div class="siege-slot player-siege-slot">
-              Player
-            </div>
+            <div class="siege-slot player-siege-slot">Player</div>
           </div>
 
+          <div class="siege-lane" data-lane="center">
+            <div class="siege-slot enemy-siege-slot">Enemy</div>
 
-          <div
-            class="siege-lane"
-            data-lane="center"
-          >
             <h3>Center</h3>
 
-            <div class="siege-slot enemy-siege-slot">
-              Enemy
-            </div>
-
-            <div class="siege-slot player-siege-slot">
-              Player
-            </div>
+            <div class="siege-slot player-siege-slot">Player</div>
           </div>
 
+          <div class="siege-lane" data-lane="right">
+            <div class="siege-slot enemy-siege-slot">Enemy</div>
 
-          <div
-            class="siege-lane"
-            data-lane="right"
-          >
             <h3>Right</h3>
 
-            <div class="siege-slot enemy-siege-slot">
-              Enemy
-            </div>
-
-            <div class="siege-slot player-siege-slot">
-              Player
-            </div>
+            <div class="siege-slot player-siege-slot">Player</div>
           </div>
-
         </section>
 
+        <!-- DRAW / DISCARD PILES -->
 
-        <!-- SHARED PILES -->
         <section id="pile-zone">
+          <div id="draw-pile" class="pile">Draw</div>
 
-          <div
-            id="draw-pile"
-            class="pile"
-          >
-            Draw
-          </div>
-
-          <div
-            id="dead-pile"
-            class="pile"
-          >
-            Dead
-          </div>
-
+          <div id="dead-pile" class="pile">Dead</div>
         </section>
 
+        <!-- PLAYER SPECIAL HAND -->
 
-        <!-- PLAYER ACTIVE DEFENSE -->
-        <section
-          id="player-defense-zone"
-          class="active-defense-zone"
-        >
-          <div class="defense-card-slot">
-            Fortification
-          </div>
-
-          <div class="defense-card-slot">
-            Active Wall
-          </div>
-
-          <span class="wall-hp">
-            Wall HP
-          </span>
+        <section id="player-special-zone" class="special-hand-zone">
+          <div id="player-special-hand" class="special-hand"></div>
         </section>
 
+        <!-- PLAYER NUMBER HAND -->
 
-        <!-- PLAYER HAND -->
-        <section
-          id="player-hand-zone"
-          class="hand-zone"
-        >
-          <div
-            id="player-hand"
-            class="hand"
-          >
-            <div class="card">Card</div>
-            <div class="card">Card</div>
-            <div class="card">Card</div>
-            <div class="card">Card</div>
-            <div class="card">Card</div>
-          </div>
+        <section id="player-hand-zone" class="hand-zone">
+          <div id="player-hand" class="hand"></div>
 
           <h2>Player Hand</h2>
         </section>
 
-      </section>
-
-
-      <!-- ENEMY TOWER — RIGHT SIDE -->
-      <aside
-        id="enemy-tower-zone"
-        class="tower-zone"
-      >
-        <h2>Enemy Tower</h2>
+        <!-- CENTRAL TIMER -->
 
         <div
-          id="enemy-tower"
-          class="tower"
+          id="timer-overlay"
+          role="timer"
+          aria-live="off"
+          aria-label="Turn countdown"
         >
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-          <div class="tower-slot">Wall</div>
-
-          <div class="tower-slot king-slot">
-            King
-          </div>
+          <span id="timer-value"></span>
         </div>
-      </aside>
+      </section>
+    </main>
 
-    </section>
-
-  </main>
-
-  <script
-    type="module"
-    src="./js/main.js"
-  ></script>
-
-</body>
-
-</html> 
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

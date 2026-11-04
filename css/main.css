@@ -1,270 +1,637 @@
+/* =========================================
+   GLOBAL
+   ========================================= */
+
 * {
   box-sizing: border-box;
 }
 
 html,
 body {
+  width: 100%;
+  height: 100%;
+
   margin: 0;
   padding: 0;
-  min-height: 100%;
+
+  overflow: hidden;
 }
 
 body {
   font-family: Arial, sans-serif;
+
   background: #111;
   color: white;
 }
 
 #app {
-  min-height: 100vh;
-  padding: 20px;
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
 }
 
 
-/* =========================
-   MAIN GAME BOARD
-   ========================= */
+/* =========================================
+   GAME BOARD
+   ========================================= */
 
 #game-board {
-  width: min(1400px, 100%);
-  min-height: calc(100vh - 40px);
-
-  margin: 0 auto;
+  width: 100%;
+  height: 100%;
 
   display: grid;
 
   grid-template-columns:
-    140px minmax(600px, 1fr) 140px;
+    repeat(27, minmax(0, 1fr));
 
-  gap: 24px;
+  grid-template-rows:
+    repeat(27, minmax(0, 1fr));
 
-  border: 2px solid #555;
-  padding: 20px;
+  position: relative;
 
-  background: #181818;
+  overflow: hidden;
+
+  background-color: #185b3a;
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+
+  background-size: 16px 16px;
+
+  border: 1px solid #789987;
 }
 
 
-/* =========================
-   TOWERS
-   ========================= */
+/* =========================================
+   TOWER ZONES
+   ========================================= */
 
 .tower-zone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  min-width: 0;
+  min-height: 0;
+
+  display: grid;
+
+  grid-template-rows:
+    auto minmax(0, 1fr);
+
+  position: relative;
+
+  z-index: 2;
 }
 
 .tower-zone h2 {
-  margin: 0 0 10px;
-  font-size: 14px;
+  margin: 0;
+
   text-align: center;
+
+  font-size: clamp(10px, 0.8vw, 13px);
+  line-height: 1;
 }
+
+
+/* PLAYER TOWER */
+
+#player-tower-zone {
+  grid-column: 1 / 4;
+  grid-row: 1 / 28;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+
+/* ENEMY TOWER */
+
+#enemy-tower-zone {
+  grid-column: 25 / 28;
+  grid-row: 2 / 27;
+
+  border-left: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+
+/* =========================================
+   TOWER POSITIONS
+   ========================================= */
 
 .tower {
-  flex: 1;
+  min-width: 0;
+  min-height: 0;
 
-  display: flex;
-  flex-direction: column;
+  display: grid;
 
-  justify-content: space-between;
+  grid-template-columns: 1fr;
+
+  grid-template-rows:
+    repeat(8, minmax(0, 1fr));
+
   align-items: center;
-
-  width: 100%;
 }
 
+
+/* PLAYER TOWER CARDS */
+
+#player-tower>.tower-slot {
+  justify-self: start;
+
+  margin-left: 8px;
+}
+
+
+/* ENEMY TOWER CARDS */
+
+#enemy-tower>.tower-slot {
+  justify-self: end;
+
+  margin-right: 8px;
+}
+
+
+/* =========================================
+   TOWER CARDS
+   ========================================= */
+
 .tower-slot {
-  width: 70px;
-  height: 90px;
+  width: clamp(48px, 3.8vw, 68px);
+  height: clamp(66px, 8.2vh, 94px);
+
+  flex: 0 0 auto;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #aaa;
-  border-radius: 6px;
 
-  background: #333;
+  background: transparent;
+  color: #111;
 
-  font-size: 12px;
+  font-size: clamp(10px, 0.8vw, 13px);
 }
 
 .king-slot {
-  border-color: #d6b84b;
+  border: 2px solid #e5c44e;
 }
 
 
-/* =========================
-   CENTER BATTLEFIELD
-   ========================= */
+/* =========================================
+   ACTIVE WALL
+   ========================================= */
 
-#battlefield {
+.tower-active-defense {
   min-width: 0;
 
-  display: grid;
+  display: flex;
 
-  grid-template-rows:
-    auto auto 1fr auto auto auto;
+  align-items: center;
 
-  gap: 18px;
+  gap: 5px;
 }
 
 
-/* =========================
-   HANDS
-   ========================= */
+/* PLAYER ACTIVE DEFENSE */
+
+.player-active-defense {
+  justify-self: start;
+
+  margin-left: 8px;
+}
+
+
+/* ENEMY ACTIVE DEFENSE */
+
+.enemy-active-defense {
+  justify-self: end;
+
+  margin-right: 8px;
+}
+
+
+/* LARGER ACTIVE WALL CARD */
+
+.tower-active-defense .active-wall-card {
+  width: clamp(60px, 4.7vw, 82px);
+  height: clamp(82px, 10vh, 112px);
+
+  flex: 0 0 auto;
+
+
+}
+
+
+/* =========================================
+   FORTIFICATION
+   ========================================= */
+
+.fortification-slot {
+  width: clamp(44px, 3.4vw, 60px);
+  height: clamp(60px, 7.5vh, 84px);
+
+  flex: 0 0 auto;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px dashed #9caf9f;
+  border-radius: 3px;
+
+  color: #d1ded5;
+
+  text-align: center;
+
+  font-size: clamp(8px, 0.7vw, 11px);
+}
+
+
+/* =========================================
+   WALL HP
+   ========================================= */
+
+.wall-hp {
+  flex: 0 0 auto;
+
+  padding: 5px 7px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 3px;
+
+  background: rgba(0, 0, 0, 0.3);
+
+  white-space: nowrap;
+
+  font-size: clamp(9px, 0.7vw, 12px);
+}
+
+
+/* =========================================
+   PLAYER NUMBER HAND
+   ========================================= */
 
 .hand-zone {
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
   text-align: center;
+
+  z-index: 5;
 }
 
 .hand-zone h2 {
-  margin: 8px 0;
-  font-size: 14px;
+  margin: 4px 0;
+
+  font-size: clamp(11px, 0.8vw, 13px);
+  line-height: 1;
 }
 
+
+/* PLAYER HAND */
+
+#player-hand-zone {
+  grid-column: 8 / 21;
+  grid-row: 24 / 28;
+
+  justify-content: flex-start;
+
+  padding-top: 2px;
+
+  overflow: visible;
+}
+
+
+/* =========================================
+   NUMBER CARDS
+   ========================================= */
+
 .hand {
+  min-width: 0;
+
   display: flex;
+
   justify-content: center;
-  gap: 10px;
+  align-items: center;
+
+  gap: clamp(5px, 0.6vw, 9px);
 }
 
 .card {
-  width: 70px;
-  height: 95px;
+  width: clamp(58px, 4.6vw, 82px);
+  height: clamp(82px, 10vh, 110px);
+
+  flex: 0 0 auto;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  border: 1px solid white;
-  border-radius: 6px;
 
-  background: #eee;
+  background: transparent;
   color: #111;
 
-  font-size: 12px;
+  font-size: clamp(11px, 0.9vw, 15px);
 }
 
 .card-back {
-  background: #651010;
+  background: #a71924;
+
   color: transparent;
 }
 
+/* =========================================
+   CARD ARTWORK
+   ========================================= */
 
-/* =========================
-   ACTIVE DEFENSE
-   ========================= */
+.card-image {
+  display: block;
 
-.active-defense-zone {
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+
+  border-radius: inherit;
+}
+
+/* =========================================
+   PLAYER HAND CROPPING
+   ========================================= */
+
+#player-hand {
+  position: relative;
+
+  transform: translateY(70%);
+
+  z-index: 5;
+}
+
+#player-hand-zone h2 {
+  order: -1;
+
+  position: relative;
+
+  z-index: 6;
+}
+
+
+/* =========================================
+   PLAYER SPECIAL HAND
+   ========================================= */
+
+.special-hand-zone {
+  min-width: 0;
+  min-height: 0;
+
   display: flex;
 
-  justify-content: center;
   align-items: center;
 
-  gap: 10px;
+  z-index: 6;
 }
 
-.defense-card-slot {
-  width: 65px;
-  height: 85px;
+.special-hand {
+  min-width: 0;
+  min-height: 0;
 
   display: flex;
-  justify-content: center;
+
   align-items: center;
 
-  border: 1px dashed #888;
-  border-radius: 6px;
-
-  color: #aaa;
-
-  text-align: center;
-  font-size: 11px;
+  gap: 5px;
 }
 
-.wall-hp {
-  padding: 8px 10px;
-
-  border: 1px solid #666;
-  border-radius: 4px;
-
-  font-size: 12px;
+.special-hand .card {
+  width: clamp(46px, 3.5vw, 62px);
+  height: clamp(64px, 8vh, 86px);
 }
 
 
-/* =========================
-   SIEGE
-   ========================= */
+/* PLAYER SPECIAL HAND */
+
+#player-special-zone {
+  grid-column: 20 / 25;
+  grid-row: 23 / 28;
+
+  justify-content: flex-end;
+
+  overflow: visible;
+}
+
+#player-special-hand {
+  justify-content: flex-end;
+}
+
+
+/* =========================================
+   SIEGE BATTLEFIELD
+   ========================================= */
 
 #siege-zone {
+  grid-column: 5 / 24;
+  grid-row: 7 / 22;
+
+  min-width: 0;
+  min-height: 0;
+
   display: grid;
 
   grid-template-columns:
-    repeat(3, 1fr);
+    repeat(3, minmax(0, 1fr));
 
-  gap: 50px;
+  column-gap: clamp(10px, 1.5vw, 24px);
 
-  align-items: center;
+  z-index: 1;
 }
 
+
+/* =========================================
+   SIEGE LANES
+   ========================================= */
+
 .siege-lane {
+  min-width: 0;
+  min-height: 0;
+
   display: grid;
 
   grid-template-rows:
-    auto 100px 100px;
+    minmax(0, 1fr) auto minmax(0, 1fr);
 
   justify-items: center;
+  align-items: center;
 
-  gap: 12px;
+  background: rgba(0, 0, 0, 0.09);
+
+  border-left: 1px solid rgba(255, 255, 255, 0.045);
+  border-right: 1px solid rgba(255, 255, 255, 0.045);
 }
 
 .siege-lane h3 {
+  grid-row: 2;
+
   margin: 0;
-  font-size: 13px;
+
+  font-size: clamp(11px, 0.8vw, 13px);
+
+  color: #dce7df;
 }
 
+.enemy-siege-slot {
+  grid-row: 1;
+}
+
+.player-siege-slot {
+  grid-row: 3;
+}
+
+
+/* =========================================
+   SIEGE CARD SLOTS
+   ========================================= */
+
 .siege-slot {
-  width: 75px;
-  height: 100px;
+  width: clamp(58px, 4.4vw, 80px);
+  height: clamp(82px, 10vh, 110px);
 
   display: flex;
+
   justify-content: center;
   align-items: center;
 
-  border: 2px dashed #555;
-  border-radius: 7px;
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
 
-  color: #777;
+  background: rgba(0, 0, 0, 0.08);
 
-  font-size: 11px;
+  color: #b9cbbd;
+
+  font-size: clamp(9px, 0.7vw, 11px);
 }
 
 
-/* =========================
-  DRAW / DEAD PILES
-   ========================= */
+/* =========================================
+   DRAW / DEAD PILES
+   ========================================= */
 
 #pile-zone {
+  grid-column: 4 / 25;
+  grid-row: 12 / 17;
+
+  min-width: 0;
+  min-height: 0;
+
   display: flex;
 
   justify-content: space-between;
   align-items: center;
 
-  padding: 0 20px;
+  padding-inline: 12px;
+
+  pointer-events: none;
+
+  z-index: 3;
 }
 
 .pile {
-  width: 65px;
-  height: 85px;
+  width: clamp(48px, 3.7vw, 66px);
+  height: clamp(66px, 8.5vh, 92px);
 
   display: flex;
+
   justify-content: center;
   align-items: center;
 
-  border: 1px solid #aaa;
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 4px;
 
-  background: #292929;
+  background: rgba(0, 0, 0, 0.3);
 
-  font-size: 11px;
+  color: white;
+
+  white-space: pre-line;
+
+  text-align: center;
+
+  font-size: clamp(9px, 0.7vw, 12px);
+
+  pointer-events: auto;
+}
+
+
+/* =========================================
+   CENTRAL TIMER
+   ========================================= */
+
+#timer-overlay {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  min-width: 90px;
+  min-height: 70px;
+
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px;
+
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 5px;
+
+  background: rgba(25, 20, 35, 0.94);
+
+  color: white;
+
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: bold;
+
+  z-index: 20;
+
+  pointer-events: none;
+}
+
+#timer-overlay.is-active {
+  display: flex;
+}
+
+
+/* =========================================
+   CARD TRANSITIONS
+   ========================================= */
+
+.hand .card,
+.special-hand .card {
+  position: relative;
+
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hand .card,
+  .special-hand .card {
+    transition: none;
+  }
 }

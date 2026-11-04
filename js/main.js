@@ -38,6 +38,10 @@ import {
   syncCombatPhase,
 } from "./systems/gameController.js";
 
+// UI Imports
+
+import { renderGame } from "./ui/gameRenderer.js";
+
 // ---------------------------------------------
 // DECK SYSTEM FUNCTIONS
 // ---------------------------------------------
@@ -133,6 +137,12 @@ playerB.activeWallState = createWallState(playerBActiveWall);
 const game = createGameController(playerA, playerB, drawPile, deadPile);
 
 // ---------------------------------------------
+// UI
+// ---------------------------------------------
+
+renderGame(game);
+
+// ---------------------------------------------
 // TESTING
 // ---------------------------------------------
 
@@ -187,13 +197,9 @@ console.log(
   game?.drawPile === drawPile && game?.deadPile === deadPile,
 );
 
-console.log(
-  "Synchronized Phase:",
-  syncCombatPhase(game),
-);
+console.log("Synchronized Phase:", syncCombatPhase(game));
 
 console.log(
   "Controller Still In Normal Siege:",
-  game.currentPhase ===
-    "normal_siege",
+  game.currentPhase === "normal_siege",
 );
